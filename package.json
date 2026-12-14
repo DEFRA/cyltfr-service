@@ -18,11 +18,11 @@
     "container:start": "docker run -d --rm --env-file .env -p 8050:8050 --name risk-service cyltfr-risk-service",
     "container:stop": "docker container kill risk-service",
     "container:builddebug": "docker build -t cyltfr-risk-service-debug --target development .",
-    "container:debug": "docker run -d --name risk-service-debug -p 8050:8050 -p 9229:9229 --rm --env-file .env.dev -v `pwd`:/home/node/app cyltfr-risk-service-debug npx nodemon --inspect=0.0.0.0 index.js",
+    "container:debug": "docker run -d --name risk-service-debug -p 8050:8050 -p 127.0.0.1:9229:9229 --rm --env-file .env.dev -v `pwd`:/home/node/app cyltfr-risk-service-debug npx nodemon --inspect=0.0.0.0 index.js",
     "container:stopdebug": "docker container kill risk-service-debug",
     "cd": "npm run container:debug",
     "cx": "npm run container:stopdebug",
-    "debug": "node --inspect-brk=0.0.0.0:9229 index.js",
+    "debug": "node --inspect-brk=127.0.0.1:9229 index.js",
     "debug:watch": "npx nodemon index.js"
   },
   "author": "",
